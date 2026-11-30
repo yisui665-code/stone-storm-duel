@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stone &amp; Storm — Twin Shrine Duel</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="arena-canvas" width="1280" height="720" aria-label="Stone and Storm Twin Shrine Duel Arena"></canvas>
+
+    <!-- Top-center compact utility buttons (Mouse friendly, never blocks fighters or health bars) -->
+    <div id="utility-bar">
+      <button id="btn-pause" type="button" title="Pause or Resume (P)">PAUSE</button>
+      <button id="btn-mute" type="button" title="Toggle Sound (M)">SOUND: ON</button>
+      <button id="btn-title" type="button" title="Return to Fighter Select">SELECT</button>
+    </div>
+
+    <!-- Title & Fighter Select Screen -->
+    <section id="title-overlay" class="overlay visible" aria-label="Title and Fighter Select">
+      <div class="shrine-card">
+        <p class="eyebrow">TWIN SHRINE COURTYARD · BEST OF 3 · 60s ROUNDS</p>
+        <h1>STONE &amp; STORM</h1>
+        <p class="subtitle">Twin Shrine Duel</p>
+
+        <div class="select-grid">
+          <div class="player-box p1-box">
+            <h2>PLAYER 1 (LEFT)</h2>
+            <div class="fighter-choices" data-slot="1">
+              <button type="button" class="choice-btn active" data-fighter="kite">
+                <span class="f-name">KITE</span>
+                <span class="f-role">Storm Dancer · Fast · Long Fan Reach · 180 HP</span>
+              </button>
+              <button type="button" class="choice-btn" data-fighter="boulder">
+                <span class="f-name">BOULDER</span>
+                <span class="f-role">Stone Guard · Heavy · 90% Guard · 250 HP</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="vs-medallion">VS</div>
+
+          <div class="player-box p2-box">
+            <h2>PLAYER 2 (RIGHT)</h2>
+            <div class="fighter-choices" data-slot="2">
+              <button type="button" class="choice-btn" data-fighter="kite">
+                <span class="f-name">KITE</span>
+                <span class="f-role">Storm Dancer · Fast · Long Fan Reach · 180 HP</span>
+              </button>
+              <button type="button" class="choice-btn active" data-fighter="boulder">
+                <span class="f-name">BOULDER</span>
+                <span class="f-role">Stone Guard · Heavy · 90% Guard · 250 HP</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-row">
+          <button id="mode-2p" type="button" class="mode-btn active">LOCAL 2-PLAYER DUEL</button>
+          <button id="mode-dummy" type="button" class="mode-btn">PRACTICE DUMMY SPARRING</button>
+        </div>
+
+        <div class="controls-panel">
+          <div class="ctrl-col p1-ctrl">
+            <strong>P1 Controls:</strong>
+            <span><kbd>A</kbd><kbd>D</kbd> Move · <kbd>W</kbd> Jump · <kbd>S</kbd> Block · <kbd>F</kbd> Punch · <kbd>G</kbd> Kick · <kbd>H</kbd> Special · <kbd>L-Shift</kbd> Dash</span>
+          </div>
+          <div class="ctrl-col p2-ctrl">
+            <strong>P2 Controls:</strong>
+            <span><kbd>←</kbd><kbd>→</kbd> Move · <kbd>↑</kbd> Jump · <kbd>↓</kbd> Block · <kbd>,</kbd> Punch · <kbd>.</kbd> Kick · <kbd>/</kbd> Special · <kbd>R-Shift</kbd> Dash</span>
+          </div>
+        </div>
+
+        <button id="btn-start" type="button" class="cta-btn">START DUEL</button>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pause-overlay" class="overlay" aria-label="Game Paused">
+      <div class="modal-box">
+        <h2>DUEL PAUSED</h2>
+        <p>Take a breath beneath the twin shrine lanterns.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" type="button" class="cta-btn">RESUME</button>
+          <button id="btn-restart-match" type="button" class="secondary-btn">RESTART MATCH</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Match Winner Action Bar (positioned cleanly below canvas banner so winner banner & zero HP bar stay unobstructed) -->
+    <div id="match-end-actions" class="match-actions">
+      <button id="btn-rematch" type="button" class="cta-btn">REMATCH</button>
+      <button id="btn-back-select" type="button" class="secondary-btn">FIGHTER SELECT</button>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

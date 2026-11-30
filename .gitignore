@@ -1,0 +1,7 @@
+out/
+out-verify-1/
+out-verify-2/
+transcripts.tar.gz
+*.tar.gz
+.DS_Store
+Thumbs.db
