@@ -70,7 +70,11 @@ function stageSubmissionOutput(): void {
 
   const dossierPayload = buildDossier(OUTPUT_ROOT, SCORER_CAPS);
   writeFileSync(join(OUTPUT_ROOT, 'dossier.json'), dossierPayload, { mode: 0o644 });
-  ensureWorldReadable(OUTPUT_ROOT);
+  // The output root itself is a mount point owned by someone else in the
+    // grader sandbox, so chmodding it fails with EPERM: fix up only its contents.
+    for (const entry of readdirSync(OUTPUT_ROOT)) {
+    ensureWorldReadable(join(OUTPUT_ROOT, entry));
+    }      
 }
 
 try {
